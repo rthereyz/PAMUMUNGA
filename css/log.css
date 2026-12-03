@@ -1,0 +1,20 @@
+/* log.css: Section 5 (chart, timeline entries, badge) */
+canvas{width:100%; max-width:100%; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-sm)}
+#tip{min-height:1.6rem; color:var(--accent); font-weight:600}
+
+.timeline{position:relative; margin-top:.5rem; margin-left:1.3rem; padding-left:1.3rem; border-left:2px solid var(--line)}
+.timeline-item{position:relative; margin-bottom:1.3rem}
+.timeline-item:last-child{margin-bottom:0}
+.log-entry{display:grid; grid-template-columns:140px 1fr; gap:1.2rem; padding:1.1rem 1.3rem}
+.log-entry .ph{aspect-ratio:1/1; border-radius:12px}
+@media(max-width:640px){.log-entry{grid-template-columns:1fr}}
+
+/* dot sits on the timeline's own left rule, outside the card so it isn't clipped by card overflow */
+.le-dot{position:absolute; top:1.5rem; left:-1.5rem; width:.9rem; height:.9rem; border-radius:50%;
+  background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft), 0 0 0 1px var(--paper); z-index:1}
+.timeline-item[data-cond="excellent"] .le-dot{box-shadow:0 0 0 4px var(--accent-soft), 0 0 0 1px var(--paper), 0 0 10px var(--accent)}
+.timeline-item[data-cond="fair"] .le-dot{background:var(--warn); box-shadow:0 0 0 4px var(--warn-soft), 0 0 0 1px var(--paper)}
+
+.badge{display:inline-block; padding:.1rem .7rem; border-radius:99px; background:var(--accent); color:#fff; font-size:.8rem; vertical-align:middle}
+#log[data-tree="mango"] .badge{color:#28210a}
+.timeline-item[data-cond="fair"] .badge{background:var(--warn); color:#fff}

@@ -1,0 +1,72 @@
+/* base.css: design tokens, base styles, tabs, cards, grid, photo frame (shared by all sections)
+   Palette: "Palengke" (mustard mango + deep teal lanzones, warm paper neutrals)
+   Type: Spectral (headings) + Public Sans (body/UI) */
+:root{
+  --mango:#f2a900; --mango-soft:#fdf0cf; --mango-ink:#8a5b00;
+  --lanz:#0f5c5c;  --lanz-soft:#d9ecec;  --lanz-ink:#0f5c5c;
+  --warn:#b5651d; --warn-soft:#f6e3cf;
+  --ink:#1c1a14; --muted:#746b57; --paper:#fffaf0; --card:#fff; --line:#ecdfc2;
+  --accent:var(--mango); --accent-soft:var(--mango-soft);
+  --chip-bg:rgba(255,255,255,.88); --chip-ink:#1c1a14;
+  --head:'Spectral',Georgia,serif; --body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --dur:.28s;
+  --shadow-sm:0 1px 2px rgba(28,26,20,.06);
+  --shadow-lg:0 20px 40px -18px rgba(28,26,20,.35);
+  /* fixed (non-flipping) neutrals for surfaces that stay dark in both themes, e.g. the CTA banner */
+  --ink-fixed:#1c1a14; --paper-fixed:#fffaf0;
+}
+[data-theme="dark"]{--ink:#f5efe0; --muted:#c3b89d; --paper:#15130d; --card:#211d12; --line:#3a3321;
+  --mango-soft:#3a2c0a; --lanz-soft:#0d2626; --chip-bg:rgba(21,19,13,.72); --chip-ink:#f5efe0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 20px 40px -16px rgba(0,0,0,.6);}
+[data-tree="lanzones"]{--accent:var(--lanz); --accent-soft:var(--lanz-soft);}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:74px}
+body{margin:0; font:1.05rem/1.7 var(--body); color:var(--ink); background:var(--paper)}
+h1,h2,h3{font-family:var(--head); line-height:1.15; margin:0 0 .6rem; text-wrap:balance; font-weight:700}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)} h3{font-size:1.2rem}
+p{max-width:70ch; margin:0 0 1rem}
+section{padding:4.5rem 1.2rem}
+.wrap{max-width:1050px; margin:auto}
+.lead{color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+/* Tabs: pill group with a sliding color fill instead of a flat on/off swap */
+.tabs{display:flex; gap:.5rem; margin:1rem 0 1.5rem; flex-wrap:wrap}
+.tabs button{border:2px solid var(--line); background:var(--card); color:var(--ink); padding:.5rem 1.1rem; border-radius:99px;
+  cursor:pointer; font:600 .95rem var(--body);
+  transition:background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button:active{transform:translateY(0) scale(.97)}
+.tabs button[data-tree="mango"].on{background:var(--mango); border-color:var(--mango); color:#28210a}
+.tabs button[data-tree="lanzones"].on{background:var(--lanz); border-color:var(--lanz); color:#fff}
+
+/* Cards: top accent bar replaces the old left rail; lift + deepen shadow on hover */
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem}
+.card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:1.4rem 1.5rem 1.3rem; overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);}
+.card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--accent)}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--accent)}
+.card h3{color:var(--ink); display:flex; align-items:center; gap:.55rem}
+.card h3 .ic{display:inline-grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent)}
+.card h3 .ic svg{width:17px; height:17px}
+
+/* Photo frame: shows a labeled box if the image file is missing */
+.ph{position:relative; aspect-ratio:16/10; background:var(--accent-soft); display:grid; place-items:center;
+  color:var(--accent); font-size:.9rem; text-align:center; padding:1rem; overflow:hidden; border-radius:14px}
+.ph::before{content:attr(data-label)}
+.ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease)}
+
+/* Buttons (pledge, theme/menu icons, etc.) get consistent press feedback */
+button{font-family:inherit}
+.icon-btn{transition:transform var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease)}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn:active{transform:translateY(0) scale(.95)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; scroll-behavior:auto!important}
+}

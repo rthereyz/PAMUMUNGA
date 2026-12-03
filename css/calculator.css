@@ -1,0 +1,9 @@
+/* calculator.css: Section 7 (carbon calculator) */
+#feature .card{padding:1.6rem 1.8rem}
+#feature label{display:inline-flex; align-items:center; gap:.5rem; font-weight:600}
+input[type=range]{width:100%; accent-color:var(--accent); margin:.6rem 0 1.2rem}
+select,input[type=number]{font:inherit; padding:.5rem .7rem; border-radius:10px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); transition:border-color var(--dur) var(--ease)}
+select:focus,input[type=number]:focus{border-color:var(--accent)}
+.big{font:700 2.8rem var(--head); color:var(--accent); font-variant-numeric:tabular-nums; transition:color var(--dur) var(--ease)}
+#calcEq{margin-top:.4rem}

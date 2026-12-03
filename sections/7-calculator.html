@@ -1,0 +1,15 @@
+<section id="feature" data-tree="mango" style="background:var(--accent-soft)">
+  <div class="wrap">
+    <h2>Carbon Calculator</h2>
+    <p><b>About this feature:</b> estimate how much CO₂ your tree(s) may absorb over time. Pick a tree, choose how many you plant and how many years to look ahead. Figures are rough averages for learning, not lab measurements. Princess Diane built the calculator logic and Ruther Ace designed the page and the tree data.</p>
+    <div class="card">
+      <label>Tree:
+        <select id="calcTree"><option value="mango">Mango</option><option value="lanzones">Lanzones</option></select></label>
+      &nbsp; <label>Number of trees: <input type="number" id="calcCount" value="1" min="1" max="1000"></label>
+      <p style="margin-top:1rem">Years ahead: <b id="yrLabel">10</b></p>
+      <input type="range" id="calcYears" min="1" max="50" value="10">
+      <div class="big" id="calcOut">0 kg</div>
+      <p id="calcEq" class="lead"></p>
+    </div>
+  </div>
+</section>

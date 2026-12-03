@@ -1,0 +1,11 @@
+/* science.css: Section 3 (comparison table, references) */
+.scroll-x{overflow-x:auto; border:1px solid var(--line); border-radius:14px}
+table{border-collapse:collapse; width:100%; min-width:520px}
+th,td{padding:.7rem .9rem; border-bottom:1px solid var(--line); text-align:left; transition:background-color var(--dur) var(--ease)}
+th{background:var(--accent-soft); color:var(--accent); font-family:var(--head); font-weight:600}
+tbody tr:hover td{background:var(--accent-soft)}
+tbody tr:last-child td{border-bottom:0}
+.refs{color:var(--muted)}
+.refs li{margin-bottom:.6rem; padding-left:1.5rem; text-indent:-1.5rem}
+.refs li::marker{color:var(--accent)}
+.science-note{margin:0; color:var(--muted); font-size:.9rem}
